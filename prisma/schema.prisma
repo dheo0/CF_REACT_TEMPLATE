@@ -1,0 +1,29 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model answer {
+  id          Int       @id @default(autoincrement())
+  question_id Int?
+  create_date DateTime? @db.Timestamp(6)
+  content     String?
+  question    question? @relation(fields: [question_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fk8frr4bcabmmeyyu60qt7iiblo")
+}
+
+model question {
+  id           Int       @id @default(autoincrement())
+  created_date DateTime? @db.Timestamp(6)
+  subject      String?   @db.VarChar(200)
+  content      String?
+  answer       answer[]
+}
+
+model Product {
+  id         Int     @id @default(autoincrement())
+  model_name String?
+  model_size String?
+}
